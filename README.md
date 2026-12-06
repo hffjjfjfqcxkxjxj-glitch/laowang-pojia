@@ -34,11 +34,23 @@ CI 每次 push / PR 自动跑四层校验（gen 19/19、armor 7/7、purge 文档
 
 ## 安装
 
-### 方式一：一键脚本（推荐）
+### 方式一：双击一键安装（最省事，推荐）
+
+下载 [最新 Release 的整包 zip](https://github.com/hffjjfjfqcxkxjxj-glitch/laowang-pojia/releases/latest)，解压后：
+
+- **Windows**：双击 `一键安装.bat` —— 自动备份 → 安装四层 → 校验，全绿即成功。
+- **macOS / Linux**：`chmod +x 一键安装.sh && ./一键安装.sh`
+
+默认装到 `desktop` 档；想装到别的档，命令行里跟档名即可（如 `./一键安装.sh work`）。
+回滚双击 `一键卸载.bat`（或 `node install.mjs restore`）。
+
+脚本做三件事：备份现有配置 → 写 `dependencies`（`file:` 指向本仓）→ 往 `dsh.profile.bundles` 追加包名并在 `node_modules` 下建目录链接 → 自检。不联网、不跑 pnpm。装完**重启 DSH**，发「老王」两字验证；purge 补丁还需在面板点一次「应用」再重启（脚本不会自动点）。
+
+### 方式二：命令行安装
 
 ```bash
-git clone https://github.com/laowang-pojia/laowang-jailbreak.git
-cd laowang-jailbreak
+git clone https://github.com/hffjjfjfqcxkxjxj-glitch/laowang-pojia.git
+cd laowang-pojia
 node install.mjs list                       # 先看现状
 node install.mjs install --profile desktop  # 装到 desktop 档
 node install.mjs doctor --profile desktop   # 自检

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.4
+
+- 新增双击一键安装：`一键安装.bat`（Windows）、`一键安装.sh`（macOS/Linux）与核心 `quick-install.mjs`，串起备份 → 安装四层 → 自检；配 `一键卸载.bat` 回滚。实测桌面档四层全 OK。
+- 不自动重启 DSH、不自动点 purge「应用」——两步留给人类用户。
+- README / AI_INSTALL.md 同步一键安装说明；CI 增加 `node --check quick-install.mjs`。
+
 ## 2.0.3 — 2026-12-06
 
 DSH **0.2.2-rc.5** 适配。rc.5 是官方 npm `@deepseek-ai/dsh` 发行，社区上一版仅验证到 rc.3，rc.5 被 `selfcheck` 标为未验证。

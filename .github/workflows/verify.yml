@@ -30,6 +30,10 @@ jobs:
         with:
           version: 9
 
+      # ---------- 一键安装脚本语法 ----------
+      - name: 校验一键安装脚本语法
+        run: node --check quick-install.mjs
+
       # ---------- laowang-gen：19/19 ----------
       - name: 校验 laowang-gen 语法
         run: node laowang-gen/scripts/verify_gen.mjs
