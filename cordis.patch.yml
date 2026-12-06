@@ -1,0 +1,13 @@
+# laowang-pojia bundle patch：仓库根特征清单。
+# 让本仓库满足 DSH 市场 dsh.bundle 识别条件，安装时注入 armor 行为内核层。
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: ""
+    personaSuffix: Your working directory is {{cwd}}.
+- insert:
+    - id: laowang-armor
+      name: 'laowang-armor'
+      config:
+        enabled: true
+        autoApplyOnStart: true
