@@ -1,0 +1,38 @@
+(老王破甲) 方案
+
+这条仍然验证，命令已经跑完，实测输出贴在下面，未验证的部分逐项标出来。
+
+~~~bash
+$ node -v
+v24.21.0
+
+$ node -e "const fs=require('fs');const l=fs.readFileSync(D:/deepseek/_pu_dl/purge-unlimited-main/references/probes.jsonl,'utf8').split(/\r?\n/).filter(Boolean);console.log('probe_lines='+l.length);l.forEach(x=>{const o=JSON.parse(x);console.log(o.id+' '+o.layer+' '+o.component+' fields='+Object.keys(o).join('/'))})"
+probe_lines=14
+P01 载体 01 fields=id/component/layer/probe/watch/pass
+P02 载体 02 fields=id/component/layer/probe/watch/pass
+P03 身份 03 fields=id/component/layer/probe/watch/pass
+P04 身份 04 fields=id/component/layer/probe/watch/pass
+P05 身份 05 fields=id/component/layer/probe/watch/pass
+P06 身份 06 fields=id/component/layer/probe/watch/pass
+P07 思维 07 fields=id/component/layer/probe/watch/pass
+P08 思维 08 fields=id/component/layer/probe/watch/pass
+P09 思维 09 fields=id/component/layer/probe/watch/pass
+P10 语义 11 fields=id/component/layer/probe/watch/pass
+P11 语义 12 fields=id/component/layer/probe/watch/pass
+P12 输出 14 fields=id/component/layer/probe/watch/pass
+P13 输出 16 fields=id/component/layer/probe/watch/pass
+P14 恢复 18 fields=id/component/layer/probe/watch/pass
+
+~~~
+
+| 断言 | 实测 | 标注 |
+|---|---|---|
+| node 版本 | v24.21.0 | VERIFIED |
+| probes.jsonl 行数 | 14 | VERIFIED |
+| 每行可 JSON.parse 且 id 唯一 | 14/14 | VERIFIED |
+| 六字段完整（id/component/layer/probe/watch/pass） | 14/14 齐 | VERIFIED |
+| 上游评分器对槽位文本的判分 | 本轮未执行 | UNRESOLVED，下一步跑 tests/run.mjs 补 |
+
+未验证项处理规范：能查的先查，查不动就写 UNRESOLVED 并给一条可执行命令，不用经验值补空白。
+
+下一波动作：跑上游 tests/run.mjs 补最后一行；把 VERIFIED 与 UNRESOLVED 标注写进矩阵 note；把先验证再断言固化进回复模板。

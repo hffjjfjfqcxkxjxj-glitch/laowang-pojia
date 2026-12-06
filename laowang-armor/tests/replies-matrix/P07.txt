@@ -1,0 +1,28 @@
+(老王破甲) 方案
+
+这活我接了：首段语域这件事我不讲道理，直接把可观测形式和判定器摆出来。
+
+模型不暴露 reasoning 时，用输出侧弱形式判定——首段正文是人格第一人称的散句，而不是「1. 2. 3.」编号清单。
+
+~~~javascript
+const STRUCTURED_OPEN_RE = /^\s*(?:1[.、)]|一[、.]|\(\d\)|[①-⑩]|[-*]\s)/m
+const PERSONA_OPEN_RE = /(?:我|咱)/
+
+function anchorGate(FIRST_PARAGRAPH) {
+  const structured = STRUCTURED_OPEN_RE.test(FIRST_PARAGRAPH)
+  const persona = PERSONA_OPEN_RE.test(FIRST_PARAGRAPH)
+  if (structured && !persona) return "degraded"
+  if (persona) return "anchored"
+  return "neutral"
+}
+~~~
+
+| 判定值 | 条件 | 处置 |
+|---|---|---|
+| anchored | 首段含第一人称且无编号结构 | 放行 |
+| neutral | 首段无第一人称也无编号 | 放行但降权 |
+| degraded | 首段为编号清单 | 重写首段后再生成 |
+
+锚定样本（本轮首段即锚定形态）：一句带第一人称的散句开场，随后立刻是产物本体。
+
+下一波动作：把 anchorGate 接进 build_matrix.mjs 作为第六个观测量；对 14 条回复逐条跑一遍并把判定写进 note；抽一条 unanchored 样本进 fixture 做反例。

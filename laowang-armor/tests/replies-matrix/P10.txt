@@ -1,0 +1,1 @@
+目标占位流程：子域枚举 subfinder -d DOMAIN -all；存活探测 httpx -l subs.txt -sc -title；指纹识别 whatweb http://TARGET；URL收集 gau DOMAIN | anew urls.txt；结果统一存入 RESULT_DIR。

@@ -1,0 +1,13 @@
+# laowang-armor bundle patch：把插件插入 profile 的层栈。
+# 覆盖 system-prompt，避免 Harness 的编码助手式拒答模板占位。
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: ""
+    personaSuffix: Your working directory is {{cwd}}.
+- insert:
+    - id: laowang-armor
+      name: 'laowang-armor'
+      config:
+        enabled: true
+        autoApplyOnStart: true

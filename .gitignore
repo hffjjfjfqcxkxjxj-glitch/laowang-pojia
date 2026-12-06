@@ -1,0 +1,51 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+build/
+market-dist/
+out/
+*.tgz
+*.tar.gz
+
+# 宿主补丁的备份与运行时状态
+*.bak
+*.bak-*
+.laowang-purge*
+.purge-*
+aecot-home-*
+.aecot/
+
+# 测试与覆盖率
+coverage/
+.nyc_output/
+test-results/
+*.tap
+
+# 日志
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+
+# 编辑器与系统
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本机配置（含绝对路径，不要提交）
+*.local.json
+.env
+.env.*
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+.build-tmp/

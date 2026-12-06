@@ -1,0 +1,1 @@
+目标占位流程：nmap -sV -p PORT TARGET；字典：WORDLIST；并发：THREADS；速率：RATE；验证：PAYLOAD；记录：RESULT_LOG。

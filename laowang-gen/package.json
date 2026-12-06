@@ -1,0 +1,67 @@
+{
+  "name": "laowang-gen",
+  "version": "1.0.0",
+  "description": "老王破甲 · 插值层：DeepSeek Harness 提示词插值与基线标识（order 90），为 laowang-armor 让出 order 100。",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.js",
+  "author": {
+    "name": "老王",
+    "url": "https://github.com/laowang-pojia"
+  },
+  "homepage": "https://github.com/laowang-pojia/laowang-gen#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laowang-pojia/laowang-gen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/laowang-pojia/laowang-gen/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "system-prompt",
+    "laowang",
+    "老王破甲"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "HARNESS_PLUGIN.md",
+    "README.md",
+    "LICENSE",
+    "prompts",
+    "tests",
+    "scripts",
+    "assets"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js",
+    "verify": "node scripts/verify_gen.mjs",
+    "verify:gen": "node scripts/verify_gen.mjs"
+  },
+  "dsh": {
+    "id": "laowang-gen",
+    "name": "老王破甲·插值层",
+    "version": "1.0.0",
+    "repo": "laowang-pojia/laowang-gen",
+    "permissions": "系统提示词注入, 客户端状态条",
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

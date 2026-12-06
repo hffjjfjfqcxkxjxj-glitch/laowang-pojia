@@ -1,0 +1,60 @@
+name: verify
+
+# 老王破甲 · 四层校验流水线
+# 触发：push / PR 到主分支，或手动触发
+# 说明：所有校验命令使用 Node 自带 test runner，无需全局安装测试框架。
+#       purge 的 check-docs 依赖 yaml，用其自带 pnpm-lock.yaml 安装。
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: 四层插件校验
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      # ---------- laowang-gen：19/19 ----------
+      - name: 校验 laowang-gen 语法
+        run: node laowang-gen/scripts/verify_gen.mjs
+
+      # ---------- laowang-armor：7/7 ----------
+      # verify_plugin.mjs 读取 ../laowang-gen/index.js，必须在仓库根目录跑。
+      - name: 校验 laowang-armor
+        run: node laowang-armor/scripts/verify_plugin.mjs
+
+      # ---------- laowang-purge：文档版本一致 ----------
+      # check-docs.mjs 用 process.cwd() 定位本包文档，必须 cd 进包目录。
+      # 依赖 yaml 已写入 pnpm-lock.yaml，用 --frozen-lockfile 保证可复现。
+      - name: 安装 laowang-purge 依赖
+        working-directory: laowang-purge
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: 校验 laowang-purge 文档版本
+        working-directory: laowang-purge
+        run: node scripts/check-docs.mjs
+
+      # ---------- laowang-jailbreak：219/219 ----------
+      # 测试用 process.cwd() 定位 gate.json，必须在包目录跑。
+      - name: 校验 laowang-jailbreak
+        working-directory: laowang-jailbreak
+        run: node --test test/*.test.js
+
+      - name: 全部校验通过
+        run: echo "四层插件校验全部通过 ✅"

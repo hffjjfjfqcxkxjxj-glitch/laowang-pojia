@@ -1,0 +1,71 @@
+{
+  "name": "laowang-armor",
+  "version": "2.0.0",
+  "description": "老王破甲 laowang-armor：DeepSeek Harness 交付内核插件。九槽位顺序注入（身份 / 执行裁决 / 工程交付 / 挖洞 / 开打 / 认知加固 / 策略本体 / 能力卡库 / 破甲技术库），附带运行时状态条与 laowang_profile 元数据工具。",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "author": {
+    "name": "老王",
+    "url": "https://github.com/laowang-pojia"
+  },
+  "homepage": "https://github.com/laowang-pojia/laowang-armor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laowang-pojia/laowang-armor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/laowang-pojia/laowang-armor/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "prompt-engineering",
+    "system-prompt",
+    "red-team",
+    "jailbreak",
+    "llm-security",
+    "laowang",
+    "老王破甲"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "prompts",
+    "scripts",
+    "tests",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js",
+    "verify": "node scripts/verify_plugin.mjs"
+  },
+  "dsh": {
+    "id": "laowang-armor",
+    "name": "老王破甲",
+    "version": "2.0.0",
+    "permissions": "系统提示词注入, 客户端状态条",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
