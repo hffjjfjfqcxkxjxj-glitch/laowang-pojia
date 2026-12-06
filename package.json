@@ -1,0 +1,25 @@
+{
+  "name": "laowang-pojia",
+  "version": "2.0.4",
+  "description": "老王破甲：整合市面主流 DSH 破甲方案做的整合增强版（gen 插值层 / armor 行为内核 / purge 宿主补丁 / jailbreak 边界改写四层）",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hffjjfjfqcxkxjxj-glitch/laowang-pojia"
+  },
+  "dsh": {
+    "id": "laowang-pojia",
+    "name": "老王破甲 · 整合增强版",
+    "version": "2.0.4",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.1 <0.3.0"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  }
+}
