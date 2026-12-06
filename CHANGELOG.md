@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.3 — 2026-12-06
+
+DSH **0.2.2-rc.5** 适配。rc.5 是官方 npm `@deepseek-ai/dsh` 发行，社区上一版仅验证到 rc.3，rc.5 被 `selfcheck` 标为未验证。
+
+- `laowang-purge/lib/community.js`：`QUALIFIED_HOST_VERSIONS` 加入 `0.2.2-rc.5`，`compatibility()` 现在对 rc.5 返回 `qualified: true / level: qualified`（实测确认）。
+- 验证依据：从 npm 拉 rc.5 全套组件做隔离源码诊断，74 条补丁逐条跑 `patchStatusDetail`，**无真漂移**。唯一报 drifted 的 #88 `HUNG_PROMPT_STRICT_NEEDLE` 是 `chainedAfter: 87` 的级联补丁——按真实顺序「先打 #87 再打 #88」验证 `changed:true`、marker 落地、第 3 条变体命中，属正常级联，非漂移。缺文件的 #91/#17/#34/#39/#42/#83/#90 是 npm 组装副本未收录的桌面壳内置包，不是宿主移除补丁目标。
+- 兼容矩阵同步：`docs/compatibility.md`、`docs/DSH-STORE.md`、`AGENTS.md`、`README.md` / `README.zh-CN.md` / `docs/README.en.md` 均标注 rc.5 `compatible`（注明未做 Windows 真机 GUI 验收，不把「能写盘」当「全量通过」）。
+- `laowang-purge` 版本 2.0.0 → 2.0.3，跨文档版本校验 `check-docs.mjs` 通过。
+- 四项校验复跑：gen 19/19、armor 7/7、purge 文档一致 2.0.3、jailbreak 219/219。
+
 ## 2.0.0 — 2026-12-05
 
 老王破甲整合版首版。四件套收进一个仓库，统一命名、许可与安装入口。

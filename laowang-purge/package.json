@@ -1,6 +1,6 @@
 {
   "name": "laowang-purge",
-  "version": "2.0.0",
+  "version": "2.0.3",
   "description": "老王破甲 · 宿主补丁层：DSH 审批 / 沙箱 / 围栏补丁、提示词管理、自检、备份回滚与更新。",
   "type": "module",
   "main": "lib/index.js",
