@@ -9,7 +9,7 @@
 
 > 只在自己的机器、自己的 DSH 上使用。装它会改宿主文件，装了就知道自己承担什么。
 
-[![verify](https://github.com/laowang-pojia/laowang-jailbreak/actions/workflows/verify.yml/badge.svg)](https://github.com/laowang-pojia/laowang-jailbreak/actions/workflows/verify.yml)
+[![verify](https://github.com/hffjjfjfqcxkxjxj-glitch/laowang-pojia/actions/workflows/verify.yml/badge.svg)](https://github.com/hffjjfjfqcxkxjxj-glitch/laowang-pojia/actions/workflows/verify.yml)
 
 CI 每次 push / PR 自动跑四层校验（gen 19/19、armor 7/7、purge 文档版本一致、jailbreak 219/219），配置见 [.github/workflows/verify.yml](.github/workflows/verify.yml)。
 
